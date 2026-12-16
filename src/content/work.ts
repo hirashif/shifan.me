@@ -11,7 +11,7 @@ export const work: WorkRow[] = [
   {
     title: 'memx',
     role: 'software engineer',
-    desc: 'regulatory products at a u.s. stock and options exchange.',
+    desc: 'data systems for regulatory products at a u.s. stock and options exchange. mostly deephaven.',
     dates: 'dec 2026 – now',
     isCurrent: true,
   },
