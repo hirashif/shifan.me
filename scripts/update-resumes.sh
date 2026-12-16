@@ -1,13 +1,13 @@
 #!/bin/bash
 # pnpm resumes — push the current resume PDFs everywhere they're served.
 #
-#   main resume  -> shifan.me/hereismyresume.pdf  and  hirashif.github.io/resume.pdf
+#   main resume  -> shifan.me/hereismyresume.pdf
 #   ai/gtm       -> shifan.me/hereismyresume-ai.pdf
 #
-# Copies both PDFs in, commits and deploys shifan.me if either changed, updates
-# the old github.io site if the main one changed, then fetches all three live
-# URLs and checks their md5 against the source files. Steps with nothing to do
-# are skipped, so it's safe to run any time.
+# Copies both PDFs in, commits and deploys shifan.me if either changed,
+# then fetches both live URLs and checks their md5 against the source files.
+# Steps with nothing to do are skipped, so it's safe to run any time.
+# The old hirashif.github.io/resume.pdf is a redirect to shifan.me now.
 #
 # Source paths can be overridden:
 #   RESUME_MAIN=/path/a.pdf RESUME_AI=/path/b.pdf pnpm resumes
@@ -19,7 +19,6 @@ MAIN_SRC="${RESUME_MAIN:-$RESUMES_DIR/Shifan_Hirani_Resume_web.pdf}"
 AI_SRC="${RESUME_AI:-$RESUMES_DIR/Shifan_Hirani_Resume_GTM_web.pdf}"
 MAIN_DST="public/hereismyresume.pdf"
 AI_DST="public/hereismyresume-ai.pdf"
-GHIO_REPO="https://github.com/hirashif/hirashif.github.io"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
@@ -69,21 +68,6 @@ else
   echo "  deployed"
 fi
 
-# --- hirashif.github.io ----------------------------------------------------
-say "hirashif.github.io"
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-git clone -q --depth 1 "$GHIO_REPO" "$tmp/ghio"
-if [ "$(md5of "$tmp/ghio/resume.pdf")" = "$MAIN_HASH" ]; then
-  echo "  resume.pdf already current, skipping"
-else
-  cp "$MAIN_SRC" "$tmp/ghio/resume.pdf"
-  git -C "$tmp/ghio" add resume.pdf
-  git -C "$tmp/ghio" commit -q -m "chore: update resume.pdf to the current version"
-  git -C "$tmp/ghio" push -q origin HEAD
-  echo "  pushed (github pages takes ~1 min to rebuild)"
-fi
-
 # --- verify live -----------------------------------------------------------
 say "verifying live urls"
 check() { # url expected label
@@ -100,6 +84,5 @@ check() { # url expected label
 fail=0
 check "https://shifan.me/hereismyresume.pdf"    "$MAIN_HASH" "shifan.me/hereismyresume.pdf"    || fail=1
 check "https://shifan.me/hereismyresume-ai.pdf" "$AI_HASH"   "shifan.me/hereismyresume-ai.pdf" || fail=1
-check "https://hirashif.github.io/resume.pdf"   "$MAIN_HASH" "hirashif.github.io/resume.pdf"   || fail=1
 
-[ $fail -eq 0 ] && say "all three resume urls serve the current pdfs" || die "one or more urls are still serving an old pdf"
+[ $fail -eq 0 ] && say "both resume urls serve the current pdfs" || die "one or more urls are still serving an old pdf"

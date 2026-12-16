@@ -46,8 +46,8 @@ test('the writeups directory has exactly the seven mapped stubs', () => {
   expect(files).toEqual(Object.keys(SLUG_TARGETS).sort());
 });
 
-test('index.html and 404.html both redirect to the site root', () => {
-  for (const file of ['index.html', '404.html']) {
+test('index.html, 404.html and the old resume url redirect to the site root', () => {
+  for (const file of ['index.html', '404.html', join('resume.pdf', 'index.html')]) {
     const html = readFileSync(join(ROOT, file), 'utf-8');
     assertStub(html, 'https://shifan.me/');
   }

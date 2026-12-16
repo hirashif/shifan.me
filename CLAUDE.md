@@ -64,11 +64,11 @@ Floating dock at the bottom on every page: home · writing · learnings · plot 
 
   **Updating the resumes: `pnpm resumes`** (`scripts/update-resumes.sh`). It copies
   `Shifan_Hirani_Resume_web.pdf` and `..._GTM_web.pdf` from `~/Documents/job apps/resumes/`,
-  commits and deploys shifan.me if either changed, updates `hirashif.github.io/resume.pdf`
-  to match the main one (that old URL is still publicly indexed, so it must not go stale),
-  then checks all three live URLs by md5. It refuses to run off `main` or with other
+  commits and deploys shifan.me if either changed,
+  then checks both live URLs by md5. `hirashif.github.io/resume.pdf` is no longer a pdf: it
+  redirects to the home page (dec 2026), so do not put a resume back there. It refuses to run off `main` or with other
   uncommitted changes, because `pnpm build` would deploy those too. Use it rather than
-  copying PDFs by hand, which is how the github.io copy drifted before.
+  copying PDFs by hand.
 - **lowercase everywhere.** copy, headings, nav, tooltips. brand names too (paycom, postgres). the only capitals are in code/badges like `LIVE`. Approved exception: roman
   numerals in job titles, e.g. `software developer II` (see `src/content/work.ts`) — same
   spirit as the `LIVE`/`OSS` badge exception, not a loophole to generalize from.
