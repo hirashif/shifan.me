@@ -23,7 +23,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <text x="90" y="330" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="130" letter-spacing="-5" fill="#e7e7ea">shifan<tspan fill="#e8b04b">.</tspan></text>
   <text x="92" y="394" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="28" fill="#a1a1a8">i like systems where the numbers have to add up.</text>
   <text x="92" y="434" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="28" fill="#a1a1a8">money, markets, machines that write code.</text>
-  <text x="92" y="474" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="28" fill="#a1a1a8">building in the open, mostly at night.</text>
+  <text x="92" y="474" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="28" fill="#a1a1a8">software engineer at memx. building in the open.</text>
 </svg>`;
 
 const outPath = new URL('../public/og.png', import.meta.url).pathname;

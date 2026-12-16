@@ -10,10 +10,11 @@ export interface WorkRow {
 export const work: WorkRow[] = [
   {
     title: 'memx',
-    role: 'software engineer',
-    desc: 'data systems for regulatory products at a u.s. stock and options exchange. mostly deephaven.',
+    role: 'software engineer, regulatory products',
+    desc: 'regulatory data systems for a company that runs one u.s. stock exchange and two options exchanges. data pipelines, monitoring and reporting, mostly on deephaven.',
     dates: 'dec 2026 – now',
     isCurrent: true,
+    logo: '/logos/memx.png',
   },
   {
     title: 'paycom',

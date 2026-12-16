@@ -4,7 +4,7 @@ import { work } from '../content/work';
 <div class="timeline">
   {work.map((w) => (
     <div data-work-row class="timeline-row">
-      {w.logo && !w.isCurrent ? (
+      {w.logo ? (
         <span class="logo-badge">
           <img class="row-logo" src={w.logo} alt={w.title} width="16" height="16" loading="lazy" />
         </span>
