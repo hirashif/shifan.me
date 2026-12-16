@@ -16,7 +16,7 @@ test('uptime counter is live and has nine decimals', async ({ page }) => {
 
 test('timeline shows every work row', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-work-row]')).toHaveCount(5);
+  await expect(page.locator('[data-work-row]')).toHaveCount(6);
 });
 
 test('education section lists the entry', async ({ page }) => {

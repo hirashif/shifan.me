@@ -9,6 +9,13 @@ export interface WorkRow {
 
 export const work: WorkRow[] = [
   {
+    title: 'memx',
+    role: 'software engineer',
+    desc: 'regulatory products at a u.s. stock and options exchange.',
+    dates: 'dec 2026 – now',
+    isCurrent: true,
+  },
+  {
     title: 'paycom',
     role: 'software developer II, crm team',
     desc: 'backend crm services and internal tools.',

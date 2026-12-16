@@ -131,7 +131,7 @@ Keyboard: `t` toggles theme, `g` jumps to the plot. Ignore when focus is in an i
 
 ## Content sources (done — kept for provenance)
 
-Work history matches his LinkedIn: paycom (sep 2024 – may 2026), alpha kappa psi, resi media ×2, aga khan foundation. Education is texas a&m only; the high school was removed at his request. `software developer II` is an approved uppercase exception.
+Work history matches his LinkedIn: memx (dec 2026 – now, kept vague on purpose, public facts only), paycom (sep 2024 – may 2026), alpha kappa psi, resi media ×2, aga khan foundation. Education is texas a&m only; the high school was removed at his request. `software developer II` is an approved uppercase exception.
 
 Writing posts were migrated from hirashif.github.io/writeups with slugs preserved one-to-one, because the old site redirects onto them. **Post dates are author-assigned, not derived from git** — the real history shows all seven landing in one commit.
 

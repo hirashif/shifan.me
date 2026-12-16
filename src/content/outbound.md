@@ -2,6 +2,8 @@
 
 *September 2026*
 
+*Update, December 2026: I've since started a new job, so this search is over. The numbers below are from September.*
+
 I was laid off from Paycom in May. By August I had sent about 200 applications through job boards, and the reply rate was around 1%. So I stopped treating the search like applying and started treating it like outbound: pick accounts, find the person who actually decides, write something worth reading, and track what happens.
 
 This is what I built, what broke, and the numbers so far.
